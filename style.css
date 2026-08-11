@@ -1,0 +1,499 @@
+
+/* =====================================
+   SUSAN HERRING AI
+   CIÊNCIA • TECNOLOGIA • PESQUISA
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background: #050914;
+}
+
+
+/* =====================================
+   FUNDO
+===================================== */
+
+.background {
+    width: 100%;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(3, 10, 25, 0.88),
+            rgba(5, 9, 20, 0.96)
+        ),
+        url("rua.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container {
+    width: 90%;
+
+    max-width: 1200px;
+
+    height: 82vh;
+
+    display: flex;
+
+    gap: 35px;
+
+    padding: 30px;
+
+    background: rgba(7, 14, 30, 0.96);
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(80, 150, 255, 0.5);
+
+    box-shadow:
+        0 0 30px rgba(30, 100, 255, 0.18),
+        inset 0 0 30px rgba(40, 100, 200, 0.05);
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   ÁREA DA SUSAN
+===================================== */
+
+.mascote-area {
+    width: 45%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+}
+
+
+.glow {
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    background: rgba(50, 120, 255, 0.25);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+}
+
+
+.mascote {
+    width: 85%;
+
+    max-height: 70vh;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 0 20px rgba(70, 140, 255, 0.7)
+        );
+
+    animation:
+        flutuar 4s infinite ease-in-out;
+}
+
+
+@keyframes flutuar {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   ÁREA DA IA
+===================================== */
+
+.ia-area {
+    width: 55%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+
+    min-height: 0;
+}
+
+
+/* =====================================
+   TÍTULO
+===================================== */
+
+.titulo {
+    text-align: center;
+
+    margin-bottom: 15px;
+
+    flex-shrink: 0;
+}
+
+
+.titulo h1 {
+    font-size: 42px;
+
+    letter-spacing: 3px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #438cff,
+        0 0 25px rgba(60, 120, 255, 0.6);
+}
+
+
+.titulo p {
+    color: #9db4d8;
+
+    font-size: 17px;
+
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   CHAT
+===================================== */
+
+.chat-container {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+
+#chatBox {
+    height: 100%;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background: rgba(4, 10, 22, 0.9);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(70, 130, 230, 0.35);
+
+    box-shadow:
+        inset 0 0 25px rgba(40, 100, 200, 0.08);
+}
+
+
+/* =====================================
+   MENSAGENS
+===================================== */
+
+.mensagem {
+    padding: 18px;
+
+    margin-bottom: 15px;
+
+    border-radius: 15px;
+
+    line-height: 1.6;
+
+    font-size: 17px;
+
+    color: white;
+}
+
+
+.ia {
+    background: rgba(35, 80, 150, 0.25);
+
+    border-left: 4px solid #4d9cff;
+
+    box-shadow:
+        0 0 12px rgba(60, 130, 255, 0.12);
+}
+
+
+.usuario {
+    background: rgba(255, 255, 255, 0.06);
+
+    border-right: 4px solid #8a6cff;
+
+    text-align: right;
+}
+
+
+/* =====================================
+   ENTRADA
+===================================== */
+
+.entrada {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    flex-shrink: 0;
+}
+
+
+input {
+    flex: 1;
+
+    padding: 16px 20px;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(80, 140, 240, 0.45);
+
+    outline: none;
+
+    background: #080f1e;
+
+    color: white;
+
+    font-size: 16px;
+}
+
+
+input:focus {
+    border-color: #559cff;
+
+    box-shadow:
+        0 0 10px rgba(70, 140, 255, 0.25);
+}
+
+
+input::placeholder {
+    color: #73839d;
+}
+
+
+/* =====================================
+   BOTÃO
+===================================== */
+
+button {
+    padding: 16px 30px;
+
+    border-radius: 25px;
+
+    border: none;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            45deg,
+            #286cff,
+            #744cff
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 0 15px rgba(60, 120, 255, 0.4);
+
+    transition: 0.3s;
+}
+
+
+button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 25px rgba(80, 140, 255, 0.6);
+}
+
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+#chatBox::-webkit-scrollbar {
+    width: 7px;
+}
+
+
+#chatBox::-webkit-scrollbar-track {
+    background: #050914;
+
+    border-radius: 20px;
+}
+
+
+#chatBox::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            180deg,
+            #377dff,
+            #7654ff
+        );
+
+    border-radius: 20px;
+}
+
+
+#chatBox::-webkit-scrollbar-thumb:hover {
+    background: #6498ff;
+}
+
+
+/* =====================================
+   CELULAR
+===================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .background {
+        height: auto;
+
+        min-height: 100vh;
+
+        padding: 20px 0;
+    }
+
+    .container {
+        height: auto;
+
+        min-height: 95vh;
+
+        flex-direction: column;
+
+        padding: 20px;
+
+        gap: 20px;
+    }
+
+    .mascote-area,
+    .ia-area {
+        width: 100%;
+    }
+
+    .mascote-area {
+        height: 280px;
+    }
+
+    .mascote {
+        width: 60%;
+
+        max-height: 260px;
+    }
+
+    .glow {
+        width: 220px;
+
+        height: 220px;
+    }
+
+    .titulo h1 {
+        font-size: 32px;
+
+        letter-spacing: 2px;
+    }
+
+    .titulo p {
+        font-size: 14px;
+    }
+
+    .chat-container {
+        height: 450px;
+    }
+
+    .entrada {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   CELULAR PEQUENO
+===================================== */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: 94%;
+
+        border-radius: 18px;
+
+        padding: 15px;
+    }
+
+    .mascote-area {
+        height: 230px;
+    }
+
+    .mascote {
+        width: 65%;
+    }
+
+    .titulo h1 {
+        font-size: 27px;
+    }
+
+    .mensagem {
+        font-size: 15px;
+
+        padding: 14px;
+    }
+
+    #chatBox {
+        padding: 15px;
+    }
+}
